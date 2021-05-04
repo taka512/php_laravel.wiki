@@ -9,6 +9,8 @@ Carbon::now()->timestamp
 ### テストの現在時刻を変更したい場合
 
 ```php
+Carbon::setTestNow(Carbon::create(2021, 04, 01, 12, 0, 0));
+or
 Carbon::setTestNow(Carbon::parse('2021-04-01 00:00:00'));
 or
 Carbon::setTestNow(Carbon::create(2018, 01, 01, 12, 00, 0));
