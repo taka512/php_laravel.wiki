@@ -1,6 +1,4 @@
-# memo
+# laravel memo
 
-* [Carbon](carbon)
-* [Eloquent](eloquent)
-* [Collection](collection)
+https://github.com/taka512/memo/wiki
 
