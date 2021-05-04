@@ -2,6 +2,8 @@
 
 ## testデータ作成
 
+定義箇所
+
 ```php
 <?php
 
@@ -19,6 +21,7 @@ $factory->define(App\User::class, function (Faker $faker) {
 });
 ```
 
+利用箇所
 
 ```php
 // データベースに保存しない
