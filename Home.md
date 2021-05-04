@@ -1,5 +1,5 @@
 # memo
 
-[Carbon](carbon)
-[Eloquent](eloquent)
-[Collection](collection)
+* [Carbon](carbon)
+* [Eloquent](eloquent)
+* [Collection](collection)
