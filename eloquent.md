@@ -36,7 +36,7 @@ App\Model::all()
 ## join
 
 ```
-Hoge:query()
+Hoge::query()
     ->join('companys', 'storage_pricings.company_id', '=', 'companys.id')
     ->where('companys.code', $companyCode)
     ->get()
