@@ -33,7 +33,15 @@ App\Model::all()
 => Illuminate\Database\Eloquent\Collection
 ```
 
+## join
 
+```
+Hoge:query()
+    ->join('companys', 'storage_pricings.company_id', '=', 'companys.id')
+    ->where('companys.code', $companyCode)
+    ->get()
+    ->first();
+```
 
 # DB
 
