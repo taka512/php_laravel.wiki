@@ -55,8 +55,8 @@ $chunks->toArray();
 
 ```
 $collection = collect([
-    ['id' => 1, 'name' => 'ジャック鈴木'],
-    ['id' => 2, 'name' => 'Umichiko]
+    ['id' => 1, 'name' => 'suzu'],
+    ['id' => 2, 'name' => 'taka]
 ]);
 
 // nameの値だけを取得できる。
