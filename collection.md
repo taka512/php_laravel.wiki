@@ -46,5 +46,25 @@ $chunks->toArray();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-first
-reduce
+
+
+## first
+## reduce
+
+## pluck
+
+```
+$collection = collect([
+    ['id' => 1, 'name' => 'ジャック鈴木'],
+    ['id' => 2, 'name' => 'Umichiko]
+]);
+
+// nameの値だけを取得できる。
+$collection->pluck("name"));
+
+// キーがidでバリューがnameのコレクションを生成
+$collection->pluck("name", "id")
+
+// キーがidでバリューに全データが入ったコレクションを生成
+$collection->pluck(null, "id")
+```
