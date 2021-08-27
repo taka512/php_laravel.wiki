@@ -1,4 +1,4 @@
-* [Carbon](carbon)
-* [Eloquent](eloquent)
-* [Collection](collection)
-* [Test](test)
+- [Carbon](carbon)
+- [Collection](collection)
+- [Eloquent](eloquent)
+- [Test](test)
