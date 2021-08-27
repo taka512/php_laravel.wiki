@@ -1,10 +1,36 @@
-## Carbon
+Carbon
+
+## 生成
 
 ### time()と同じ値を取得したい場合
 
 ```php
 Carbon::now()->timestamp
 ```
+
+### 日付formatから生成
+
+```
+$dt = Carbon::createFromFormat(
+    'Y-m-d H:i',
+    '2018-01-31 17:00'
+);
+
+$dt = Carbon::createFromFormat(
+    'Y-m-d H:i', 
+    '2018-01-31 17:00', 
+    'Asia/Tokyo'
+);
+
+try {
+    $dt = Carbon::createFromFormat('!Y-m', $month)->firstOfMonth();
+} catch (Exception $e) { 
+    echo "日付は YYYY-MM の形式で指定してください";
+}
+        
+```
+
+## 変更
 
 ### テストの現在時刻を変更したい場合
 
@@ -14,13 +40,6 @@ or
 Carbon::setTestNow(Carbon::parse('2021-04-01 00:00:00'));
 or
 Carbon::setTestNow(Carbon::create(2018, 01, 01, 12, 00, 0));
-```
-
-### formatしたい場合
-
-```php
-$carbon = Carbon::parse('2021/04/01')
-$carbon->format('Y/m/d');
 ```
 
 ### 各種相対日付の取得
@@ -39,3 +58,13 @@ Carbon::now()->endOfMonth()
 // 先月末
 Carbon::parse('- 1 month')->endOfMonth()
 ```
+
+## 出力
+
+### formatしたい場合
+
+```php
+$carbon = Carbon::parse('2021/04/01')
+$carbon->format('Y/m/d');
+```
+
