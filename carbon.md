@@ -19,12 +19,6 @@ Carbon::now()->endOfMonth()
 Carbon::parse('- 1 month')->endOfMonth()
 ```
 
-### time()と同じ値を取得したい場合
-
-```php
-Carbon::now()->timestamp
-```
-
 ### 日付formatから生成
 
 ```
@@ -59,6 +53,12 @@ Carbon::setTestNow(Carbon::create(2018, 01, 01, 12, 00, 0));
 ```
 
 ## 出力
+
+### time()と同じ値を取得したい場合
+
+```php
+Carbon::now()->timestamp
+```
 
 ### formatしたい場合
 
