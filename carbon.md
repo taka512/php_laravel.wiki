@@ -1,4 +1,4 @@
-Carbon
+Carbonについてまとめ
 
 ## 生成
 
@@ -28,12 +28,12 @@ Carbon::now()->timestamp
 ### 日付formatから生成
 
 ```
-$dt = Carbon::createFromFormat(
+Carbon::createFromFormat(
     'Y-m-d H:i',
     '2018-01-31 17:00'
 );
 
-$dt = Carbon::createFromFormat(
+Carbon::createFromFormat(
     'Y-m-d H:i', 
     '2018-01-31 17:00', 
     'Asia/Tokyo'
@@ -43,8 +43,7 @@ try {
     $dt = Carbon::createFromFormat('!Y-m', $month)->firstOfMonth();
 } catch (Exception $e) { 
     echo "日付は YYYY-MM の形式で指定してください";
-}
-        
+}    
 ```
 
 ## 変更
@@ -67,4 +66,3 @@ Carbon::setTestNow(Carbon::create(2018, 01, 01, 12, 00, 0));
 $carbon = Carbon::parse('2021/04/01')
 $carbon->format('Y/m/d');
 ```
-
