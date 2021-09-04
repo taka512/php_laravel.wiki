@@ -124,7 +124,7 @@ $collection-> containsStrict('Desk');
 $array = collect([1, 2, 3])->all();
 ```
 
-### collect: 配列のコピー
+### collect: コレクションのコピー
 
 ```
 $collectionA = collect([1, 2, 3]);
@@ -135,7 +135,7 @@ $collectionB->all();
 
 ## 分割結合
 
-### chunk: 配列を分割
+### chunk: コレクション配列を分割
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7]);
@@ -151,7 +151,7 @@ $chunks->all();
 // [['A', 'A'], ['B', 'B'], ['C', 'C', 'C'], ['D']]
 ```
 
-### collapse: 配列を結合
+### collapse: コレクション内の配列を結合
 
 ```
 $collection = collect([
@@ -164,7 +164,7 @@ $collapsed->all();
 // [1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
-### concat: 値を配列の最後に追加の最後
+### concat: 値をコレクションの最後に追加
 
 ```php
 $collection = collect(['John Doe']);
