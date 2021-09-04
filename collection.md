@@ -18,6 +18,13 @@ $collection = collect([1, 2, 3]);
 $collection->dump();
 ```
 
+### dd: コレクションの内容を見やすい形式で標準出力へ出力してスクリプトを停止
+
+```php
+$collection->dd();
+```
+
+
 ## 拡張
 
 ### macro: メソッドを追加
@@ -181,7 +188,7 @@ $combined = $collection->combine(['George', 29]);
 // ['name' => 'George', 'age' => 29]
 ```
 
-## 計算
+## 集計/計算
 
 ### avg: 平均を算出
 
@@ -191,6 +198,28 @@ $average = collect([
     ['foo' => 40]
 ])->avg('foo');
 $average = collect([1, 1, 2, 4])->avg();
+```
+
+### count: コレクション内のアイテム数を返す
+
+```php
+$collection = collect([1, 2, 3, 4]);
+$collection->count();
+// 4
+
+// コレクション内の値の出現をカウント
+$collection = collect([1, 2, 2, 2, 3]);
+$counted = $collection->countBy();
+$counted->all();
+// [1 => 1, 2 => 3, 3 => 1]
+
+// コレクション内の値の出現をカウントその２
+$collection = collect(['alice@gmail.com', 'bob@yahoo.com', 'carlos@gmail.com']);
+$counted = $collection->countBy(function ($email) {
+    return substr(strrchr($email, "@"), 1);
+});
+$counted->all();
+// ['gmail.com' => 2, 'yahoo.com' => 1]
 ```
 
 ## 遅延
