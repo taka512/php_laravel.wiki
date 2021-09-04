@@ -1,16 +1,45 @@
+Eloquentの配列であるCollectionの利用方法についてまとめ
+
+[マニュアル](https://readouble.com/laravel/8.x/ja/collections.html)を参考に各機能をカテゴリ分類
+
 ## 生成
+
+配列から「Illuminate\Support\Collection」クラスを生成
 
 ```php
 $collection = collect([1, 2, 3]);
-// Illuminate\Support\Collection
 ```
 
-## each
+
+## 出力
+
+### dump
+
+配列の内容を見やすい形式で標準出力へ出力
+
+```php
+$collection->dump();
+```
+
+## 拡張(macro)
+
+```php
+Collection::macro('toUpper', function () {
+    return $this->map(function ($value) {
+        return Str::upper($value);
+    });
+});
+$upper = $collection->toUpper();
+```
+
+## 配列
+
+### each
 
 ```php
 eachメソッドはコレクションのアイテムを繰り返しで処理し、コールバックに各アイテムを渡します。
 
-$collection->each(function ($item, $key) {
+$collection = $collection->each(function ($item, $key) {
     //
 });
 アイテム全体への繰り返しを停止したい場合は、falseをコールバックから返してください。
@@ -22,7 +51,7 @@ $collection->each(function ($item, $key) {
 });
 ```
 
-## map|reject
+### map|reject
 
 
 ```php
@@ -34,24 +63,10 @@ $collection = collect(['taylor', 'abigail', null])->map(function ($name) {
 });
 ```
 
-## chunk
+### first
+### reduce
 
-```php
-$collection = collect([1, 2, 3, 4, 5, 6, 7]);
-
-$chunks = $collection->chunk(4);
-
-$chunks->toArray();
-
-// [[1, 2, 3, 4], [5, 6, 7]]
-```
-
-
-
-## first
-## reduce
-
-## pluck
+### pluck
 
 ```
 $collection = collect([
@@ -67,4 +82,64 @@ $collection->pluck("name", "id")
 
 // キーがidでバリューに全データが入ったコレクションを生成
 $collection->pluck(null, "id")
+```
+
+## 変換
+
+### all: 配列に変換
+
+```php
+$array = collect([1, 2, 3])->all();
+```
+
+### collect: コピー
+
+```
+$collectionA = collect([1, 2, 3]);
+$collectionB = $collectionA->collect();
+$collectionB->all();
+// [1, 2, 3]
+```
+
+## 分割結合
+
+### chunk: 配列を分割
+
+```php
+$collection = collect([1, 2, 3, 4, 5, 6, 7]);
+$chunks = $collection->chunk(4);
+$chunks->all();
+// [[1, 2, 3, 4], [5, 6, 7]]
+
+$collection = collect(str_split('AABBCCCD'));
+$chunks = $collection->chunkWhile(function ($value, $key, $chunk) {
+    return $value === $chunk->last();
+});
+$chunks->all();
+// [['A', 'A'], ['B', 'B'], ['C', 'C', 'C'], ['D']]
+```
+
+### collapse: 配列を結合
+
+```
+$collection = collect([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+]);
+$collapsed = $collection->collapse();
+$collapsed->all();
+// [1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
+
+## 計算
+
+### avg: 平均を算出
+
+```
+$average = collect([
+    ['foo' => 10],
+    ['foo' => 40]
+])->avg('foo');
+$average = collect([1, 1, 2, 4])->avg();
 ```
