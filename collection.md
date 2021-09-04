@@ -142,3 +142,7 @@ $average = collect([
 ])->avg('foo');
 $average = collect([1, 1, 2, 4])->avg();
 ```
+
+## 遅延
+
+### LazyCollection
