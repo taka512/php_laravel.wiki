@@ -12,7 +12,7 @@ $collection = collect([1, 2, 3]);
 
 ## 出力
 
-### dump: 配列の内容を見やすい形式で標準出力へ出力
+### dump: コレクションの内容を見やすい形式で標準出力へ出力
 
 ```php
 $collection->dump();
@@ -81,6 +81,39 @@ $collection->pluck("name", "id")
 
 // キーがidでバリューに全データが入ったコレクションを生成
 $collection->pluck(null, "id")
+```
+
+## 判定
+
+### contains: コレクションに指定アイテム値が含まれているかどうかを判断
+
+```php
+$collection = collect([1, 2, 3, 4, 5]);
+$collection->contains(function ($value, $key) {
+    return $value > 5;
+});
+// false
+
+// 値が含まれているかどうかを判断
+$collection = collect(['name' => 'Desk', 'price' => 100]);
+$collection->contains('Desk');
+// true
+$collection->contains('New York');
+// false
+
+
+// キー／値ペアを指定する場合
+$collection = collect([
+    ['product' => 'Desk', 'price' => 200],
+    ['product' => 'Chair', 'price' => 100],
+]);
+$collection->contains('product', 'Bookcase');
+// false
+
+// 厳密な比較(===)する場合
+$collection = collect(['name' => 'Desk', 'price' => 100]);
+$collection-> containsStrict('Desk');
+
 ```
 
 ## 変換
