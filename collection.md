@@ -91,7 +91,7 @@ $collection->pluck(null, "id")
 $array = collect([1, 2, 3])->all();
 ```
 
-### collect: コピー
+### collect: 配列のコピー
 
 ```
 $collectionA = collect([1, 2, 3]);
@@ -131,6 +131,23 @@ $collapsed->all();
 // [1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
 
+### concat: 値を配列の最後に追加の最後
+
+```php
+$collection = collect(['John Doe']);
+$concatenated = $collection->concat(['Jane Doe'])->concat(['name' => 'Johnny Doe']);
+// ['John Doe', 'Jane Doe', 'Johnny Doe']
+```
+
+
+### combine: 値をキーとして結合
+
+```php
+$collection = collect(['name', 'age']);
+$combined = $collection->combine(['George', 29]);
+// ['name' => 'George', 'age' => 29]
+```
+
 ## 計算
 
 ### avg: 平均を算出
@@ -146,3 +163,12 @@ $average = collect([1, 1, 2, 4])->avg();
 ## 遅延
 
 ### LazyCollection
+
+```php
+$lazyCollection = LazyCollection::make(function () {
+    yield 1;
+    yield 2;
+    yield 3;
+});
+$collection = $lazyCollection->collect();
+```
