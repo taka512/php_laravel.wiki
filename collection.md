@@ -12,13 +12,13 @@ $collection = collect([1, 2, 3]);
 
 ## 出力
 
-### dump: コレクションの内容を見やすい形式で標準出力へ出力
+### dump: コレクションの内容を標準出力へ出力
 
 ```php
 $collection->dump();
 ```
 
-### dd: コレクションの内容を見やすい形式で標準出力へ出力してスクリプトを停止
+### dd: コレクションの内容を標準出力へ出力してスクリプトを停止
 
 ```php
 $collection->dd();
@@ -90,7 +90,7 @@ $collection->pluck("name", "id")
 $collection->pluck(null, "id")
 ```
 
-## 判定
+## 比較
 
 ### contains: コレクションに指定アイテム値が含まれているかどうかを判断
 
@@ -108,7 +108,6 @@ $collection->contains('Desk');
 $collection->contains('New York');
 // false
 
-
 // キー／値ペアを指定する場合
 $collection = collect([
     ['product' => 'Desk', 'price' => 200],
@@ -120,7 +119,14 @@ $collection->contains('product', 'Bookcase');
 // 厳密な比較(===)する場合
 $collection = collect(['name' => 'Desk', 'price' => 100]);
 $collection-> containsStrict('Desk');
+```
 
+### diff: コレクションと、他のコレクションか一次元「配列」を値にもとづき比較
+
+```php
+$collection = collect([1, 2, 3, 4, 5]);
+$collectionDiff = $collection->diff([2, 4, 6, 8]);
+// [1, 3, 5]
 ```
 
 ## 変換
