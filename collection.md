@@ -1,27 +1,26 @@
-Eloquentの配列であるCollectionの利用方法についてまとめ
+Eloquentの配列である「Illuminate\Support\Collection」の利用方法についてまとめ
 
 [マニュアル](https://readouble.com/laravel/8.x/ja/collections.html)を参考に各機能をカテゴリ分類
 
 ## 生成
 
-配列から「Illuminate\Support\Collection」クラスを生成
+配列から「Collection」クラスを生成
 
 ```php
 $collection = collect([1, 2, 3]);
 ```
 
-
 ## 出力
 
-### dump
-
-配列の内容を見やすい形式で標準出力へ出力
+### dump: 配列の内容を見やすい形式で標準出力へ出力
 
 ```php
 $collection->dump();
 ```
 
-## 拡張(macro)
+## 拡張
+
+### macro: メソッドを追加
 
 ```php
 Collection::macro('toUpper', function () {
@@ -32,7 +31,7 @@ Collection::macro('toUpper', function () {
 $upper = $collection->toUpper();
 ```
 
-## 配列
+## リスト操作
 
 ### each
 
