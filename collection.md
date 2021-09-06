@@ -127,6 +127,36 @@ $collection-> containsStrict('Desk');
 $collection = collect([1, 2, 3, 4, 5]);
 $collectionDiff = $collection->diff([2, 4, 6, 8]);
 // [1, 3, 5]
+
+// キー／値形式のPHP配列を比較
+$collection = collect([
+    'color' => 'orange',
+    'type' => 'fruit',
+    'remain' => 6,
+]);
+$collectionDiff = $collection->diffAssoc([
+    'color' => 'yellow',
+    'type' => 'fruit',
+    'remain' => 3,
+    'used' => 6,
+]);
+// ['color' => 'orange', 'remain' => 6]
+
+// キーで比較
+$collection = collect([
+    'one' => 10,
+    'two' => 20,
+    'three' => 30,
+    'four' => 40,
+    'five' => 50,
+]);
+$collectionDiff = $collection->diffKeys([
+    'two' => 2,
+    'four' => 4,
+    'six' => 6,
+    'eight' => 8,
+]);
+// ['one' => 10, 'three' => 30, 'five' => 50]
 ```
 
 ## 変換
