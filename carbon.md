@@ -10,6 +10,10 @@ use Carbon\Carbon;
 Carbon::now();
 // 今日
 Carbon::today();
+// 昨日
+Carbon::yesterday();
+// 明日
+Carbon::tomorrow();
 // 週初め
 Carbon::now()->startOfweek();
 // 月曜
