@@ -5,6 +5,7 @@ Carbonについてまとめ
 ### 各種相対日付の取得
 
 ```php
+use Carbon\Carbon;
 // 今
 Carbon::now();
 // 今日
