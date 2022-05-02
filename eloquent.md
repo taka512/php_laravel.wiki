@@ -1,47 +1,56 @@
 ## find
 
-```sql
+```
 App\Model::find(1)
 ```
 Modelの戻り値
 
 ## get()
 
-```sql
+```
 App\Model::where('id',1)->get()
 => Illuminate\Database\Eloquent\Collection
 ```
 
 ## first()
 
-```sql
+```
 App\Model::where('id',1)->first() 
 Model
 ```
 
 ## count()
 
-```sql
+```
 App\Model::where('name','hoge')->count();
 ```
 
-## where()
+## where
 
-```sql
+### where()
+
+```
 App\Model::where('id',1)
 => Illuminate\Database\Eloquent\Builder {#462}
 ```
 
+### whereIn
+
+```
+User::whereIn('id', [1, 2, 3])->get()
+```
+
+
 ## all()
 
-```sql
+```
 App\Model::all()
 => Illuminate\Database\Eloquent\Collection
 ```
 
 ## join
 
-```sql
+```
 App\Model::query()
     ->join('companys', 'storage_pricings.company_id', '=', 'companys.id')
     ->where('companys.code', $companyCode)
@@ -55,6 +64,13 @@ App\Model::query()
 App\Model::where('active', 1)
           ->where('destination', 'San Diego')
           ->update(['delayed' => 1]);
+```
+
+## delete
+
+
+```
+App\Model::where('active', 0)->delete();
 ```
 
 # DB
