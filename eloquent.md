@@ -25,6 +25,13 @@ Model
 App\Model::where('name','hoge')->count();
 ```
 
+## select
+
+```
+        $query = BillAdjustment::query()
+            ->selectRaw('bill_adjustments.*');
+```
+
 ## where
 
 ### where()
