@@ -1,46 +1,60 @@
 ## find
 
-```
+```sql
 App\Model::find(1)
 ```
 Modelの戻り値
 
 ## get()
 
-```
+```sql
 App\Model::where('id',1)->get()
 => Illuminate\Database\Eloquent\Collection
 ```
 
 ## first()
 
-```
+```sql
 App\Model::where('id',1)->first() 
 Model
 ```
 
+## count()
+
+```sql
+App\Model::where('name','hoge')->count();
+```
+
 ## where()
 
-```
+```sql
 App\Model::where('id',1)
 => Illuminate\Database\Eloquent\Builder {#462}
 ```
 
 ## all()
 
-```
+```sql
 App\Model::all()
 => Illuminate\Database\Eloquent\Collection
 ```
 
 ## join
 
-```
-Hoge::query()
+```sql
+App\Model::query()
     ->join('companys', 'storage_pricings.company_id', '=', 'companys.id')
     ->where('companys.code', $companyCode)
     ->get()
     ->first();
+```
+
+## update
+
+```
+App\Model::where('active', 1)
+          ->where('destination', 'San Diego')
+          ->update(['delayed' => 1]);
 ```
 
 # DB
