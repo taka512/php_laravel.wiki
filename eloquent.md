@@ -65,7 +65,9 @@ App\Model::query()
     ->first();
 ```
 
-## update
+## crud
+
+### update
 
 ```
 App\Model::where('active', 1)
@@ -73,12 +75,45 @@ App\Model::where('active', 1)
           ->update(['delayed' => 1]);
 ```
 
-## delete
+### delete
 
 
 ```
 App\Model::where('active', 0)->delete();
 ```
+
+## relation
+
+### 1to1 
+
+親テーブル側
+
+```
+    public function user()
+    {
+        return $this->hasOne(Users::class, 'user_id', 'id'););
+    }
+```
+
+子テーブル側
+
+```
+public function history()
+{
+    return $this->belongsTo(User::class, 'users', 'id');
+}
+```
+
+
+### 1toMany
+
+```
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+```
+
 
 # DB
 
