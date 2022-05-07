@@ -2,4 +2,4 @@
 
 docker interface
 
-https://laravel.com/docs/8.x/sail#installation
+https://laravel.com/docs/9.x/sail#installation
