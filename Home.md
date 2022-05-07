@@ -1,8 +1,8 @@
-## Laravel Sail
+## create project
 
-docker interface
+```
+curl -s https://laravel.build/xxx | bash 
+```
 
-https://laravel.com/docs/9.x/sail#installation
-
-
+- [Laravel Sail](https://laravel.com/docs/9.x/sail#installation)
 - [laravel best practice](https://github.com/alexeymezenin/laravel-best-practices/blob/master/japanese.md)
