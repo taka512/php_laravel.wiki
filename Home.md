@@ -18,5 +18,10 @@ curl -s https://laravel.build/xxx | bash
 ./vendor/bin/sail up
 ```
 
+Dockerfileの場所
+
+```
+/vendor/laravel/sail/runtimes/8.1/Dockerfile
+```
 
 - [laravel best practice](https://github.com/alexeymezenin/laravel-best-practices/blob/master/japanese.md)
